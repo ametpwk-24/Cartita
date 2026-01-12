@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+margin: 0;
+background: #eae0cf;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+font-family: 'Cormorant Garamond', serif;
+}
+
+.contenedor {
+text-align: center;
+}
+
+.indicacion {
+margin-bottom: 20px;
+color: #4a6fa5;
+font-size: 14px;
+}
+
+/* SOBRE */
+.sobre {
+width: 360px;
+height: 220px;
+background: #5f86c9;
+position: relative;
+border-radius: 14px;
+cursor: pointer;
+overflow: hidden;
+}
+
+/* TAPA */
+.tapa {
+position: absolute;
+top: 0;
+left: 0;
+width: 0;
+height: 0;
+border-left: 180px solid transparent;
+border-right: 180px solid transparent;
+border-top: 120px solid #4a6fa5;
+transform-origin: top;
+transition: transform 0.6s;
+z-index: 3;
+}
+
+/* CARTA */
+.carta {
+position: absolute;
+top: 100%;
+left: 50%;
+transform: translateX(-50%);
+width: 490px;
+height: 340px;
+background: #f5f2f2;
+border-radius: 18px;
+padding: 18px;
+box-sizing: border-box;
+transition: all 0.7s ease;
+z-index: 1;
+box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+/* MARCO */
+.marco {
+width: 100%;
+height: 100%;
+border-radius: 28px;
+padding: 38px 34px;
+box-sizing: border-box;
+position: relative;
+background: #f5f2f2;
+}
+
+/* marco suave */
+outline: 2px solid #5f7fa6;
+outline-offset: -10px;
+
+/* lineas onduladas */
+.marco::before {
+content: "";
+position: absolute;
+inset: 16px;
+border-radius: 20px;
+background:
+repeating-linear-gradient(
+to right,
+#547792 0 12px,
+transparent 12px 24px
+) top,
+repeating-linear-gradient(
+to right,
+#547792 0 12px,
+transparent 12px 24px
+) bottom,
+repeating-linear-gradient(
+to bottom,
+#547792 0 12px,
+transparent 12px 24px
+) left,
+repeating-linear-gradient(
+to bottom,
+#547792 0 12px,
+transparent 12px 24px
+) right;
+background-size: 100% 2px, 100% 2px, 2px 100%, 2px 100%;
+background-repeat: no-repeat;
+pointer-events: none;
+}
+
+.bow {
+position: absolute;
+font-size:18px;
+opacity: 0.6;
+color: #547792;
+}
+
+.tl { top: 10px; left: 14px; }
+.tr { top: 10px; right: 14px; }
+.bl { bottom: 10px; left: 14px; }
+.br { bottom: 10px; right: 14px; }
+
+/* TEXTO */ 
+.texto {
+font-size: 16px;
+color: #2b2a2a;
+line-height: 1.5;
+}
+
+.firma {
+margin-top: 12px;
+font-style: 'Parisienne', cursive;
+text-align: center;
+}
+
+/* ESTADO ABIERTO */
+.abierto .tapa {
+transform: rotateX(180deg);
+z-index: 0;
+}
+
+.abierto .carta {
+top: 50%;
+transform: translate(-50%, -50%);
+}
+
+.sobre.abierto {
+overflow: visible;
+z-index: 5;
+opacity: 0.85;
+}
+ 
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+<div class="indicacion">haz click para abrir</div>
+
+<div class="sobre" id="sobre">
+<div class="tapa"></div>
+
+<div class="carta">
+<div class="marco">
+<span class="bow tl">🤍</span>
+<span class="bow tr">🤍</span>
+<span class="bow bl">🤍</span>
+<span class="bow br">🤍</span>
+<div class="texto">
+<p>Hoy cumplimos un mesesito y estoy tan feliz de que me hayas regalado este tiempo tan bonito, gracias por estar conmigo, me haces la persona más feliz. Espero seguir compartiendo más meses lindos y momentos divertidos juntos. Gracias por todo todo, eres lo mejor de mi vida
+<br><br>
+Te amo con mi alma Monito ❤️
+</p>
+</div> 
+
+<div class="firma">-Mona</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+const sobre = document.getElementById('sobre');
+
+sobre.addEventListener('click', () => {
+sobre.classList.toggle('abierto');
+});
+</script>
+
+</body>
+</html>
